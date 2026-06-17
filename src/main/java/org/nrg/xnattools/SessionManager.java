@@ -117,10 +117,14 @@ public class SessionManager {
             String headerValue = getSessionExpirationValue(aCookie);
             if (headerValue != null) {
                 String[] headerValues = headerValue.split(",");
-                long hostRequestTime = Long.parseLong(headerValues[0]);
-                long timeDifference = hostRequestTime - requestTime;
-                sessionTimeout = (System.currentTimeMillis() - timeDifference) + Long.parseLong(headerValues[1]);
-                //sessionTimeout = Long.parseLong(headerValues[0]) + Long.parseLong(headerValues[1]);
+                if (headerValues.length > 1) {
+                    long hostRequestTime = Long.parseLong(headerValues[0]);
+                    long timeDifference = hostRequestTime - requestTime;
+                    sessionTimeout = (System.currentTimeMillis() - timeDifference) + Long.parseLong(headerValues[1]);
+                    //sessionTimeout = Long.parseLong(headerValues[0]) + Long.parseLong(headerValues[1]);
+                } else {
+                    sessionTimeout = Long.parseLong(headerValues[0]);
+                }
 
                 break;
             }
