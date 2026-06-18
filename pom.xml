@@ -18,7 +18,7 @@
 
     <groupId>org.nrg.xnat.pipeline</groupId>
     <artifactId>xnat-tools</artifactId>
-
+    <version>1.9.0</version>
     <name>XNAT Tools</name>
 
     <url>https://www.xnat.org</url>
